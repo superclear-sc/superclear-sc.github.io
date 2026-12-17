@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Clear SC｜明文編譯</title>
+<style>
+  :root {
+    --primary: #1B365D;
+    --secondary: #334E68;
+    --accent: #C99A49;
+    --accent-hover: #b5883b;
+    --bg-white: #FFFFFF;
+    --bg-soft: #F7F6F2;
+    --text-main: #222933;
+    --text-muted: #5C6773;
+    --highlight: #FEF3C7;
+    --border: #E5E7EB;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    color: var(--text-main);
+    background: var(--bg-white);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* 導覽列 */
+  header {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .brand-en {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+
+  .brand-zh {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--secondary);
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--primary);
+  }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #FFFFFF !important;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent-hover);
+  }
+
+  /* 首屏主視覺 Hero */
+  .hero {
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 72px 0;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    line-height: 1.3;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-en {
+    font-size: 22px;
+    font-weight: 600;
+    color: #E2E8F0;
+    line-height: 1.35;
+    margin-bottom: 20px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: #CBD5E1;
+    margin-bottom: 24px;
+    line-height: 1.8;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 30px;
+    font-size: 13px;
+    color: #FEF3C7;
+  }
+
+  .hero-badges span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .btn-accent:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+  }
+
+  .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .hero-preview {
+    background: #FFFFFF;
+    color: var(--text-main);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+    border-top: 4px solid var(--accent);
+  }
+
+  .preview-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .preview-before {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+    text-decoration: line-through;
+    text-decoration-color: #CBD5E1;
+  }
+
+  .preview-after {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-main);
+  }
+
+  .preview-after mark {
+    background: var(--highlight);
+    color: var(--primary);
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  /* 通用區塊標題 */
+  section {
+    padding: 72px 0;
+  }
+
+  .section-soft {
+    background: var(--bg-soft);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+
+  .section-header h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .section-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* 服務項目 Services */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 28px 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(27, 54, 93, 0.08);
+  }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: rgba(27, 54, 93, 0.08);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .service-card h3 {
+    font-size: 18px;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .service-sub {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .service-card ul {
+    list-style: none;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .service-card li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 8px;
+  }
+
+  .service-card li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  /* 對比範例 Before & After */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .compare-card {
+    background: var(--bg-white);
+    border-radius: 10px;
+    padding: 28px;
+    border: 1px solid var(--border);
+  }
+
+  .compare-before {
+    border-top: 4px solid #9AA5B1;
+  }
+
+  .compare-after {
+    border-top: 4px solid var(--primary);
+    box-shadow: 0 8px 20px rgba(27, 54, 93, 0.08);
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .compare-before .tag {
+    background: #E4E7EB;
+    color: var(--text-muted);
+  }
+
+  .compare-after .tag {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .compare-card p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .compare-before p {
+    color: var(--text-muted);
+  }
+
+  .compare-after mark {
+    background: var(--highlight);
+    color: var(--primary);
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  .compare-note {
+    margin-top: 16px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* 合作流程 Workflow */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 12px;
+  }
+
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    border: 2px solid var(--accent);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .step-item h3 {
+    font-size: 17px;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .step-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  /* 關於我 About */
+  .about-box {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .about-avatar {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border: 5px solid var(--bg-soft);
+    box-shadow: 0 8px 20px rgba(27, 54, 93, 0.12);
+    text-align: center;
+    padding: 16px;
+  }
+
+  .about-avatar strong {
+    font-size: 24px;
+    letter-spacing: 0.04em;
+  }
+
+  .about-avatar span {
+    font-size: 12px;
+    color: #FEF3C7;
+    margin-top: 4px;
+  }
+
+  .about-content h3 {
+    font-size: 22px;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+
+  .about-content p {
+    font-size: 15px;
+    color: var(--text-main);
+    margin-bottom: 14px;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .about-tags span {
+    font-size: 12px;
+    background: var(--bg-soft);
+    color: var(--secondary);
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+
+  /* 客戶回饋 Testimonials */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .quote-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .quote-stars {
+    color: var(--accent);
+    font-size: 15px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  .quote-text {
+    font-size: 14px;
+    color: var(--text-main);
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+
+  .quote-author {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .quote-role {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* 聯絡方式 Contact */
+  .contact-section {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .contact-box {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-box h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+  }
+
+  .contact-box p {
+    font-size: 15px;
+    color: #CBD5E1;
+    margin-bottom: 32px;
+  }
+
+  .contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+    text-align: left;
+  }
+
+  .contact-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  .contact-card span {
+    display: block;
+    font-size: 12px;
+    color: #FEF3C7;
+    margin-bottom: 4px;
+  }
+
+  .contact-card strong {
+    font-size: 15px;
+    color: #FFFFFF;
+    word-break: break-all;
+  }
+
+  /* 頁尾 Footer */
+  footer {
+    background: #122540;
+    color: #94A3B8;
+    text-align: center;
+    padding: 24px 0;
+    font-size: 13px;
+  }
+
+  /* 響應式手機版 */
+  @media (max-width: 820px) {
+    .hero-grid,
+    .services-grid,
+    .compare-grid,
+    .steps-grid,
+    .about-box,
+    .testimonials-grid,
+    .contact-info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .nav-wrap {
+      flex-direction: column;
+      height: auto;
+      padding: 14px 0;
+    }
+
+    nav {
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero {
+      padding: 48px 0;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+    }
+
+    .about-box {
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .about-tags {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-en">Super Clear SC</span>
+        <span class="brand-zh">明文編譯</span>
+      </a>
+      <nav>
+        <a href="#services">服務項目</a>
+        <a href="#examples">編修範例</a>
+        <a href="#workflow">合作流程</a>
+        <a href="#about">關於我</a>
+        <a href="#testimonials">客戶回饋</a>
+        <a href="#contact" class="nav-cta">免費試修估價</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 首屏主視覺 -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <h1>讓你的英文申請與研究 脫穎而出</h1>
+        <div class="hero-en">Elevate Your Writing with Clear, Compelling English</div>
+        <p class="hero-desc">
+          專注留學文書 SOP / CV / PS、學術論文期刊、商務英文編修。<br>
+          專業編修潤飾，助你直通頂尖學府與國際殿堂。
+        </p>
+        <div class="hero-badges">
+          <span>✔ 100% 專家母語級編修</span>
+          <span>✔ 嚴格保密與修改保障</span>
+          <span>✔ 24–48 小時彈性交件</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-accent">免費試修估價 →</a>
+          <a href="#services" class="btn btn-outline">查看服務方案</a>
+        </div>
+      </div>
+
+      <div class="hero-preview">
+        <div class="preview-label">SOP Live Editing Preview</div>
+        <div class="preview-before">
+          Since I was a child, I have always been very interested in data analysis, and I want to study at your prestigious university to learn more useful skills for my future job.
+        </div>
+        <div class="preview-after">
+          <mark>Driven by a lasting commitment to</mark> data analysis, I am applying to your program to <mark>sharpen the quantitative skills needed</mark> to solve real-world business problems.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服務項目 -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>我們的編修服務</h2>
+        <p>Our Services</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🎓</div>
+          <h3>留學申請文書精修</h3>
+          <span class="service-sub">SOP / CV / PS / RL</span>
+          <ul>
+            <li>強化結構邏輯，重塑個人亮點</li>
+            <li>具說服力的敘事語調與用字</li>
+            <li>針對目標學校科系客製調整</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📄</div>
+          <h3>學術期刊與論文編修</h3>
+          <span class="service-sub">Journal Papers &amp; Thesis</span>
+          <ul>
+            <li>論述連貫性與嚴謹學術語氣</li>
+            <li>符合國際 Peer-review 發表標準</li>
+            <li>精準專業用語與長難句潤飾</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">💼</div>
+          <h3>商務英文與職涯編修</h3>
+          <span class="service-sub">Business &amp; Career English</span>
+          <ul>
+            <li>英文履歷與 Cover Letter 精修</li>
+            <li>商業書信、提案報告與簡報</li>
+            <li>符合國際職場自然專業語氣</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 編修對比範例 -->
+  <section id="examples" class="section-soft">
+    <div class="container">
+      <div class="section-header">
+        <h2>編修對比範例</h2>
+        <p>Before &amp; After</p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card compare-before">
+          <span class="tag">BEFORE 原稿（留學 SOP）</span>
+          <p>Since I was a child, I have always been very interested in data analysis, and I want to study at your prestigious university to learn more useful skills for my future job.</p>
+        </div>
+
+        <div class="compare-card compare-after">
+          <span class="tag">AFTER 明文編譯精修</span>
+          <p><mark>Driven by a lasting commitment to</mark> data analysis, I am applying to your program to <mark>sharpen the quantitative skills needed</mark> to solve real-world business problems.</p>
+          <div class="compare-note">去除口語與空泛形容（prestigious, useful），改以具體動機與職涯目標呈現專業說服力。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作流程 -->
+  <section id="workflow">
+    <div class="container">
+      <div class="section-header">
+        <h2>合作流程</h2>
+        <p>How It Works</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <h3>提交文件與線上估價</h3>
+          <p>提供草稿、目標學校或用途與期望交件時間，快速取得透明報價與時程確認。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <h3>專業編修與深度潤飾</h3>
+          <p>針對文法、用字、邏輯與語氣進行編修，完整保留你的原意與個人特色。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <h3>交付稿件與後續修改</h3>
+          <p>提供清楚標記修改處的版本與乾淨定稿，協助你安心完成送件或發表。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 關於我 -->
+  <section id="about" class="section-soft">
+    <div class="container">
+      <div class="section-header">
+        <h2>關於編修師</h2>
+        <p>About Me</p>
+      </div>
+      <div class="about-box">
+        <div class="about-avatar">
+          <strong>SC</strong>
+          <span>Super Clear<br>明文編譯</span>
+        </div>
+        <div class="about-content">
+          <h3>讓每一句英文，都清楚傳達你的價值</h3>
+          <p>你好，我是 <strong>Super Clear SC｜明文編譯</strong> 的創辦人與主編修師。（*此處可替換為你的真實學經歷、畢業學校或年資簡介*）</p>
+          <p>我長期專注於留學申請文件、學術期刊投稿與國際商務書信編修，擅長將生硬的中式英文轉化為自然、精準且具說服力的道地表達，陪伴無數申請者與研究者清楚展現自身實力。</p>
+          <div class="about-tags">
+            <span>留學 SOP / PS 專攻</span>
+            <span>學術論文潤飾</span>
+            <span>商務溝通編修</span>
+            <span>一對一客製修改</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 客戶回饋 -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2>客戶回饋</h2>
+        <p>Client Testimonials</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="quote-card">
+          <div>
+            <div class="quote-stars">★★★★★</div>
+            <p class="quote-text">「原本的 SOP 寫得很像流水帳，經過明文編譯調整架構與用字後，整體邏輯順暢非常多，最後順利拿到理想學校的錄取通知！」</p>
+          </div>
+          <div>
+            <div class="quote-author">Lin, Y.</div>
+            <div class="quote-role">美國資料科學碩士申請者（範例回饋）</div>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <div>
+            <div class="quote-stars">★★★★★</div>
+            <p class="quote-text">「修改標記非常清楚，還會附上原因說明，不只幫我把期刊論文修得更道地，也讓我學會很多學術寫作的精準表達。」</p>
+          </div>
+          <div>
+            <div class="quote-author">Chen, H.</div>
+            <div class="quote-role">生醫領域博士候選人（範例回饋）</div>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <div>
+            <div class="quote-stars">★★★★★</div>
+            <p class="quote-text">「回覆速度快、交件準時。請明文編譯潤飾英文履歷與求職信後，語氣變得專業自然許多，面試邀約明顯增加了。」</p>
+          </div>
+          <div>
+            <div class="quote-author">Wang, T.</div>
+            <div class="quote-role">外商產品經理申請者（範例回饋）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 聯絡方式 -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-box">
+      <h2>踏出成功的第一步</h2>
+      <p>Start Your Editing Journey Today｜立即聯繫明文編譯，取得免費試修段落與報價。</p>
+
+      <div class="contact-info-grid">
+        <div class="contact-card">
+          <span>電子信箱 Email</span>
+          <strong>yourname@example.com</strong>
+        </div>
+        <div class="contact-card">
+          <span>LINE / 社群聯絡</span>
+          <strong>@yourlineid</strong>
+        </div>
+      </div>
+
+      <!-- 把下方 href="#" 換成你的 Google 表單網址 -->
+      <a href="mailto:yourname@example.com" class="btn btn-accent">寄送文件 / 填寫估價表單 →</a>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer>
+    <div class="container">
+      © 2026 Super Clear SC｜明文編譯. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
