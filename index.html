@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Super Clear SC｜明文編譯</title>
-<link rel="icon" type="image/png" href="images/logo.png">
 <style>
   :root {
     --primary: #1B365D;
@@ -65,16 +64,23 @@
     gap: 16px;
   }
 
-  .logo-link {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
+  .brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
   }
 
-  .logo-img {
-    height: 46px;
-    width: auto;
-    display: block;
+  .brand-en {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+
+  .brand-zh {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
   }
 
   nav {
@@ -660,8 +666,9 @@
   <!-- 導覽列 -->
   <header>
     <div class="container nav-wrap">
-      <a href="#top" class="logo-link">
-        <img src="images/logo.png" alt="Super Clear SC｜明文編譯" class="logo-img">
+      <a href="#top" class="brand">
+        <span class="brand-en">Super Clear SC</span>
+        <span class="brand-zh">明文編譯</span>
       </a>
       <nav>
         <a href="#services">服務項目</a>
