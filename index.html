@@ -244,6 +244,18 @@
     border-radius: 3px;
   }
 
+    /* 兩組範例之間的空格 */
+  .preview-example + .preview-example {
+    margin-top: 32px;
+  }
+  
+  /* 中文說明 */
+  .preview-note {
+    margin-top: 8px;
+    font-size: 0.85em;
+    color: #666;
+  }
+
   /* 通用區塊標題 */
   section {
     padding: 72px 0;
@@ -702,23 +714,30 @@
         </div>
       </div>
 
-      <div class="hero-preview">
-        <div class="preview-label">SOP Live Editing Preview</div>
+    <div class="hero-preview">
+      <div class="preview-label">SOP Live Editing Preview</div>
+    
+      <div class="preview-example">
         <div class="preview-before">
-          <!--Since I was a child, I have always been very interested in data analysis, and I want to study at your prestigious university to learn more useful skills for my future job.-->
           I am very interested in data science since I was a college student, and I want to learn more knowledge about it.
         </div>
         <div class="preview-after">
-          I have been fascinated by data science since college, and I am eager to deepen my expertise in the field.
-          <!--<mark>Driven by a lasting commitment to</mark> data analysis, I am applying to your program to <mark>sharpen the quantitative skills needed</mark> to solve real-world business problems.-->
-          <mark>修正時態（since 要搭配現在完成式）；"learn more knowledge" 是中式英文。</mark>
+          I <mark>have been fascinated by</mark> data science <mark>since college</mark>, and I am <mark>eager to deepen my expertise</mark> in the field.
         </div>
+        <div class="preview-note">
+          修正時態（since 要搭配現在完成式）；"learn more knowledge" 是中式英文。
+        </div>
+      </div>
+    
+      <div class="preview-example">
         <div class="preview-before">
           In the future, I hope I can become a good researcher and make contribution to the society.
         </div>
         <div class="preview-after">
-          My long-term goal is to become a researcher whose work makes a meaningful contribution to society.
-          <mark>開頭更有力；"make contribution" 缺冠詞；泛指社會時不加 the。</mark>
+          <mark>My long-term goal is to</mark> become a researcher <mark>whose work makes a meaningful contribution to society</mark>.
+        </div>
+        <div class="preview-note">
+          開頭更有力；"make contribution" 缺冠詞；泛指社會時不加 the。
         </div>
       </div>
     </div>
